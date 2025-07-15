@@ -64,13 +64,13 @@ export default {
 					ring: 'hsl(var(--sidebar-ring))'
 				},
 				brand: {
-					blue: '#4361EE',
-					lightBlue: '#E6EAFE',
-					yellow: '#FFC107',
-					green: '#4CAF50',
-					red: '#F44336',
-					dark: '#1A1A2E',
-					gray: '#F5F7FB'
+					blue: 'hsl(243 75% 59%)',
+					lightBlue: 'hsl(240 4.8% 95.9%)',
+					yellow: 'hsl(45 93% 47%)',
+					green: 'hsl(142 71% 45%)',
+					red: 'hsl(0 84% 60%)',
+					dark: 'hsl(240 10% 3.9%)',
+					gray: 'hsl(240 4.8% 95.9%)'
 				}
 			},
 			borderRadius: {
