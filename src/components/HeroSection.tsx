@@ -17,7 +17,7 @@ const HeroSection = () => {
                 ✨ #1 Visa Success Rate in India
               </Badge>
               <h1 className="text-4xl md:text-6xl font-bold leading-tight">
-                Get Your Visa Approved, <span className="accent-gradient bg-clip-text text-transparent">Guaranteed</span>
+                Get Your Visa Approved, Guaranteed
               </h1>
               <p className="text-xl md:text-2xl text-white/90 leading-relaxed">
                 Join 50,000+ travelers who trust us for hassle-free visa approvals with our expert guidance and unbeatable success rate.
@@ -59,9 +59,6 @@ const HeroSection = () => {
             <div className="flex flex-col sm:flex-row gap-4">
               <Button size="lg" className="bg-white text-primary hover:bg-white/90 font-semibold px-8">
                 Start Your Journey
-              </Button>
-              <Button size="lg" variant="outline" className="border-white/30 text-white hover:bg-white/10 font-semibold px-8">
-                Learn More
               </Button>
             </div>
           </div>

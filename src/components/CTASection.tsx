@@ -36,9 +36,6 @@ const CTASection = () => {
             <Button size="lg" className="bg-white text-primary hover:bg-white/90 font-bold px-12 py-4 text-lg">
               Get Free Quote Now
             </Button>
-            <Button size="lg" variant="outline" className="border-white/30 text-white hover:bg-white/10 font-bold px-12 py-4 text-lg">
-              Call +91-9999-VISA
-            </Button>
           </div>
         </div>
       </div>
