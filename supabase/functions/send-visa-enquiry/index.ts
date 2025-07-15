@@ -28,35 +28,104 @@ const handler = async (req: Request): Promise<Response> => {
     const enquiryData: VisaEnquiryRequest = await req.json();
     console.log("Received visa enquiry:", enquiryData);
 
+    // Generate unique reference ID
+    const referenceId = `VE${Date.now().toString().slice(-6)}`;
+    const submissionTime = new Date().toLocaleString('en-US', { 
+      timeZone: 'Asia/Kolkata',
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit'
+    });
+
     // Send notification email to admin
     const adminEmailResponse = await resend.emails.send({
       from: "VisaEase <noreply@resend.dev>",
       to: ["official.visaease@gmail.com"],
-      subject: `New Visa Enquiry - ${enquiryData.destination} Visa`,
+      subject: `🚨 NEW VISA ENQUIRY - ${enquiryData.destination} | REF: ${referenceId}`,
       html: `
-        <div style="max-width: 600px; margin: 0 auto; font-family: Arial, sans-serif;">
-          <h2 style="color: #1a365d; border-bottom: 2px solid #3182ce; padding-bottom: 10px;">
-            New Visa Enquiry Received
-          </h2>
-          
-          <div style="background-color: #f7fafc; padding: 20px; border-radius: 8px; margin: 20px 0;">
-            <h3 style="color: #2d3748; margin-top: 0;">Travel Details</h3>
-            <p><strong>Nationality:</strong> ${enquiryData.nationality}</p>
-            <p><strong>Destination:</strong> ${enquiryData.destination}</p>
-            <p><strong>Travel Date:</strong> ${enquiryData.travelDate}</p>
+        <div style="max-width: 700px; margin: 0 auto; font-family: Arial, sans-serif; background-color: #f8f9fa;">
+          <div style="background-color: #dc3545; color: white; padding: 20px; text-align: center; border-radius: 8px 8px 0 0;">
+            <h1 style="margin: 0; font-size: 24px;">🚨 NEW VISA ENQUIRY ALERT</h1>
+            <p style="margin: 5px 0 0 0; font-size: 16px; opacity: 0.9;">Immediate Action Required</p>
           </div>
           
-          <div style="background-color: #edf2f7; padding: 20px; border-radius: 8px; margin: 20px 0;">
-            <h3 style="color: #2d3748; margin-top: 0;">Contact Information</h3>
-            <p><strong>Name:</strong> ${enquiryData.name}</p>
-            <p><strong>Email:</strong> <a href="mailto:${enquiryData.email}">${enquiryData.email}</a></p>
-            <p><strong>Phone:</strong> <a href="tel:${enquiryData.phone}">${enquiryData.phone}</a></p>
+          <div style="background-color: white; padding: 30px; border: 1px solid #dee2e6; border-top: none;">
+            <div style="background-color: #fff3cd; border-left: 4px solid #ffc107; padding: 15px; margin-bottom: 25px;">
+              <h2 style="color: #856404; margin: 0 0 5px 0; font-size: 20px;">Reference ID: ${referenceId}</h2>
+              <p style="color: #856404; margin: 0; font-size: 14px;">Submitted on: ${submissionTime}</p>
+            </div>
+            
+            <div style="background-color: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0; border-left: 4px solid #007bff;">
+              <h3 style="color: #0056b3; margin-top: 0; font-size: 18px;">👤 CLIENT CONTACT DETAILS</h3>
+              <table style="width: 100%; border-collapse: collapse;">
+                <tr>
+                  <td style="padding: 8px 0; border-bottom: 1px solid #dee2e6; font-weight: bold; color: #495057; width: 30%;">Full Name:</td>
+                  <td style="padding: 8px 0; border-bottom: 1px solid #dee2e6; color: #212529;">${enquiryData.name}</td>
+                </tr>
+                <tr>
+                  <td style="padding: 8px 0; border-bottom: 1px solid #dee2e6; font-weight: bold; color: #495057;">Email:</td>
+                  <td style="padding: 8px 0; border-bottom: 1px solid #dee2e6;">
+                    <a href="mailto:${enquiryData.email}" style="color: #007bff; text-decoration: none; font-weight: 500;">${enquiryData.email}</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="padding: 8px 0; font-weight: bold; color: #495057;">Phone:</td>
+                  <td style="padding: 8px 0;">
+                    <a href="tel:${enquiryData.phone}" style="color: #28a745; text-decoration: none; font-weight: 500; font-size: 16px;">${enquiryData.phone}</a>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            
+            <div style="background-color: #e8f4fd; padding: 20px; border-radius: 8px; margin: 20px 0; border-left: 4px solid #0dcaf0;">
+              <h3 style="color: #055160; margin-top: 0; font-size: 18px;">✈️ TRAVEL REQUIREMENTS</h3>
+              <table style="width: 100%; border-collapse: collapse;">
+                <tr>
+                  <td style="padding: 8px 0; border-bottom: 1px solid #b8daff; font-weight: bold; color: #055160; width: 30%;">Nationality:</td>
+                  <td style="padding: 8px 0; border-bottom: 1px solid #b8daff; color: #0a58ca; font-weight: 500;">${enquiryData.nationality}</td>
+                </tr>
+                <tr>
+                  <td style="padding: 8px 0; border-bottom: 1px solid #b8daff; font-weight: bold; color: #055160;">Destination:</td>
+                  <td style="padding: 8px 0; border-bottom: 1px solid #b8daff; color: #0a58ca; font-weight: 500; font-size: 16px;">${enquiryData.destination}</td>
+                </tr>
+                <tr>
+                  <td style="padding: 8px 0; font-weight: bold; color: #055160;">Travel Date:</td>
+                  <td style="padding: 8px 0; color: #0a58ca; font-weight: 500;">${enquiryData.travelDate}</td>
+                </tr>
+              </table>
+            </div>
+            
+            <div style="background-color: #d1ecf1; border: 1px solid #bee5eb; border-radius: 8px; padding: 20px; margin: 25px 0; text-align: center;">
+              <h3 style="color: #0c5460; margin-top: 0;">⚡ QUICK ACTIONS</h3>
+              <div style="margin: 15px 0;">
+                <a href="mailto:${enquiryData.email}?subject=RE: Your ${enquiryData.destination} Visa Enquiry - ${referenceId}&body=Dear ${enquiryData.name},%0D%0A%0D%0AThank you for your visa enquiry for ${enquiryData.destination}. I'm writing to provide you with a personalized quote and next steps.%0D%0A%0D%0AReference ID: ${referenceId}%0D%0A%0D%0ABest regards,%0D%0AVisaEase Team" 
+                   style="background-color: #007bff; color: white; padding: 12px 25px; text-decoration: none; border-radius: 5px; margin: 5px; display: inline-block; font-weight: bold;">
+                  📧 Reply to Client
+                </a>
+                <a href="tel:${enquiryData.phone}" 
+                   style="background-color: #28a745; color: white; padding: 12px 25px; text-decoration: none; border-radius: 5px; margin: 5px; display: inline-block; font-weight: bold;">
+                  📞 Call Client
+                </a>
+              </div>
+            </div>
+            
+            <div style="background-color: #fff2cc; border-left: 4px solid #ffc107; padding: 15px; margin: 20px 0;">
+              <h4 style="color: #856404; margin-top: 0;">⏰ ACTION REQUIRED</h4>
+              <p style="color: #856404; margin: 0; font-weight: 500;">
+                Client is expecting a response within 24 hours. Please contact them promptly to provide the best visa assistance and convert this lead.
+              </p>
+            </div>
           </div>
           
-          <p style="color: #4a5568;">Please contact the customer promptly to provide the best visa assistance.</p>
-          
-          <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #e2e8f0; text-align: center;">
-            <p style="color: #718096; font-size: 14px;">Generated by VisaEase System</p>
+          <div style="background-color: #f8f9fa; text-align: center; padding: 20px; border-radius: 0 0 8px 8px; border-top: 1px solid #dee2e6;">
+            <p style="color: #6c757d; font-size: 14px; margin: 0;">
+              Generated by VisaEase CRM System • ${submissionTime}
+            </p>
+            <p style="color: #6c757d; font-size: 12px; margin: 5px 0 0 0;">
+              This notification was sent to official.visaease@gmail.com
+            </p>
           </div>
         </div>
       `,
@@ -102,7 +171,7 @@ const handler = async (req: Request): Promise<Response> => {
               <p style="margin: 5px 0;"><strong>Travel From:</strong> ${enquiryData.nationality}</p>
               <p style="margin: 5px 0;"><strong>Travel To:</strong> ${enquiryData.destination}</p>
               <p style="margin: 5px 0;"><strong>Travel Date:</strong> ${enquiryData.travelDate}</p>
-              <p style="margin: 5px 0;"><strong>Reference ID:</strong> VE${Date.now().toString().slice(-6)}</p>
+              <p style="margin: 5px 0;"><strong>Reference ID:</strong> ${referenceId}</p>
             </div>
             
             <div style="background-color: #edf2f7; padding: 20px; border-radius: 8px; margin: 20px 0; text-align: center;">
