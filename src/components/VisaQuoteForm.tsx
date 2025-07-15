@@ -5,6 +5,8 @@ import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Calendar, MapPin, User, Mail, Phone, CheckCircle } from 'lucide-react';
+import { supabase } from '@/integrations/supabase/client';
+import { useToast } from '@/hooks/use-toast';
 
 interface FormData {
   nationality: string;
@@ -27,6 +29,7 @@ const VisaQuoteForm = () => {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const { toast } = useToast();
 
   const updateFormData = (field: keyof FormData, value: string) => {
     setFormData(prev => ({ ...prev, [field]: value }));
@@ -43,36 +46,38 @@ const VisaQuoteForm = () => {
     
     setIsSubmitting(true);
     
-    // Simulate API call
     try {
-      const emailBody = `
-New Visa Enquiry:
+      const { data, error } = await supabase.functions.invoke('send-visa-enquiry', {
+        body: formData
+      });
 
-Travel Details:
-- Nationality: ${formData.nationality}
-- Destination: ${formData.destination}
-- Travel Date: ${formData.travelDate}
-
-Contact Details:
-- Name: ${formData.name}
-- Email: ${formData.email}
-- Phone: ${formData.phone}
-
-Please contact the customer for further assistance.
-      `;
-
-      // In a real app, you'd send this to your backend
-      console.log('Form submitted:', formData);
-      console.log('Email would be sent to: himanshu.vats0020@gmail.com');
-      console.log('Email body:', emailBody);
-      
-      setTimeout(() => {
+      if (error) {
+        console.error('Error submitting form:', error);
+        toast({
+          title: "Error",
+          description: "Failed to submit your enquiry. Please try again.",
+          variant: "destructive",
+        });
         setIsSubmitting(false);
-        setIsSubmitted(true);
-      }, 2000);
+        return;
+      }
+
+      console.log('Form submitted successfully:', data);
+      toast({
+        title: "Success!",
+        description: "Your visa enquiry has been submitted. Check your email for confirmation.",
+      });
+      
+      setIsSubmitting(false);
+      setIsSubmitted(true);
     } catch (error) {
       setIsSubmitting(false);
       console.error('Error submitting form:', error);
+      toast({
+        title: "Error",
+        description: "Failed to submit your enquiry. Please try again.",
+        variant: "destructive",
+      });
     }
   };
 
